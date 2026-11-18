@@ -95,9 +95,9 @@ async def get_playstore_version():
     try:
         res = await loop.run_in_executor(
             None, lambda: play_scraper('com.dts.freefireth', lang='hi', country='id'))
-        return res.get("version", "1.132.8")
+        return res.get("version", "1.132.21")
     except Exception:
-        return "1.132.8"
+        return "1.132.21"
 
 
 async def version_config(client_http, region="IND"):
@@ -150,19 +150,19 @@ async def build_majorlogin_payload(open_id, access_token, platform, client_versi
         proto.platform_id = 1
         proto.client_version = str(client_version)
         proto.client_version_code = "2019121229"
-        proto.system_software = "Android OS 15 / API-35 (AP3A.240905.015.A2/185014)"
+        proto.system_software = "Android OS 9 / API-28 (SP1A.210812.016/G998BXXU4BULF)"
         proto.system_hardware = "Handheld"
         proto.device_type = "Handheld"
-        proto.screen_width = 1600
-        proto.screen_height = 719
-        proto.screen_dpi = "234"
-        proto.processor_details = "ARM64 FP ASIMD AES | 1820 | 8"
-        proto.memory = 2798
-        proto.gpu_renderer = "Mali-G57"
-        proto.gpu_version = "OpenGL ES 3.2 v1.r49p1-04eac0.2848c17a2fd4e9340e06555168eaa3c9"
+        proto.screen_width = 1280
+        proto.screen_height = 720
+        proto.screen_dpi = "240"
+        proto.processor_details = "ARMv7 VFPv3 NEON | 2000 | 2"
+        proto.memory = 1993
+        proto.gpu_renderer = "Adreno (TM) 540"
+        proto.gpu_version = "OpenGL ES 3.2 (4.5.0 NVIDIA 621.24)"
         proto.unique_device_id = f"Google|{str(uuid.uuid4())}"
         proto.client_ip = f"{random.randint(103,223)}.{random.randint(10,250)}.{random.randint(10,250)}.{random.randint(10,250)}"
-        proto.language = "hi"
+        proto.language = "en"
         proto.open_id = str(open_id)
         proto.open_id_type = "4"
         proto.login_open_id_type = 4
@@ -173,44 +173,45 @@ async def build_majorlogin_payload(open_id, access_token, platform, client_versi
         proto.primary_platform_type = "4"
         proto.reg_avatar = 1
         proto.channel_type = 3
-        proto.telecom_operator = "JIO"
-        proto.network_operator_a = "JIO"
+        proto.telecom_operator = "Taiwan Mobile"
+        proto.network_operator_a = "Taiwan Mobile"
         proto.network_type = "WIFI"
         proto.network_type_a = "WIFI"
-        proto.cpu_type = 2
-        proto.cpu_architecture = "64"
+        proto.cpu_type = 1
+        proto.cpu_architecture = "32"
         proto.graphics_api = "OpenGLES2"
-        proto.supported_astc_bitset = 8191
+        proto.supported_astc_bitset = 4095
         proto.client_using_version = "7428b253defc164018c604a1ebbfebdf"
-        proto.loading_time = 15078
+        proto.loading_time = 5212
         proto.release_channel = "android"
-        proto.extra_info = "KqsHTx3+QOmBRR1WKvaWewlcpqJBfjki+PPHQoQG8+0yV+Uos7gUFFjHMQ/e7u6han6Fl77r7c3vMN3p8UbKgN+nfycQCgwBmWgBzomx2gj84c+p"
+        proto.extra_info = "KqsHTypCKqmr8aEBlQArSeGQspbodmjYKJRrJfsq3M7quiR4JIUU3Vntib/zZnGH9spPIXs7e/2ZjlgDsrhaW9rJoxizjy6g4qBohQ7womUqzoYf"
         proto.android_engine_init_flag = 111207
         proto.if_push = 1
         proto.is_vpn = 0
-        proto.memory_available.version = 55
-        proto.memory_available.hidden_value = 81
-        proto.external_storage_total = 49973
-        proto.external_storage_available = 11338
-        proto.internal_storage_total = 854
-        proto.internal_storage_available = 11466
-        proto.game_disk_storage_total = 49973
-        proto.game_disk_storage_available = 11466
-        proto.external_sdcard_total_storage = 49973
-        proto.external_sdcard_avail_storage = 11466
-        proto.library_path = "/data/app/~~lHFxTCCbupG2QVJmsURtZw==/com.dts.freefireth-N3aCHpHNXpdxjD80uIIbww==/lib/arm64"
-        proto.library_token = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~lHFxTCCbupG2QVJmsURtZw==/com.dts.freefireth-N3aCHpHNXpdxjD80uIIbww==/base.apk"
+        proto.external_storage_total = 128886
+        proto.external_storage_available = 113749
+        proto.internal_storage_total = 7998
+        proto.internal_storage_available = 5785
+        proto.game_disk_storage_total = 128886
+        proto.game_disk_storage_available = 120318
+        proto.external_sdcard_total_storage = 128886
+        proto.external_sdcard_avail_storage = 120318
+        proto.library_path = "/data/app/com.dts.freefireth-hechlDVrv3o1G4ZiyanACA==/lib/arm"
+        proto.library_token = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/com.dts.freefireth-hechlDVrv3o1G4ZiyanACA==/base.apk"
         base_payload = proto.SerializeToString()
         extra = b""
-        extra += _pb_field(96, '{"cur_rate":[90,60,120],"support_etc2":false}')
+        extra += _pb_field(25, "samsung SM-G998B")
+        extra += _pb_field(26, "BD")
+        extra += _pb_field(85, 3)
+        extra += _pb_field(96, '{"cur_rate":null,"support_etc2":false}')
         extra += _pb_field(97, 1)
         extra += _pb_field(99, "4")
         extra += _pb_field(100, "4")
-        extra += _pb_field(102, b"\x17]ENWU\x0eR5")
-        extra += _pb_field(104, 52882)
+        extra += _pb_field(102, b"CVCET\\\x04U\x1d\x03\x0eA[Y\x12VEhVU_\x06\tp\x08DU2MRT\x0fFj\x0bU6")
+        extra += _pb_field(104, 52773)
         extra += _pb_field(105, 1)
-        extra += _pb_field(106, "https://dl.ak.freefiremobile.com/live/ABHotUpdates/|https://core-ak.freefiremobile.com/live/ABHotUpdates/|6b2078db9d22dd98f8e9386a39af8462")
-        extra += _pb_field(107, "c8e41b7a93f02d56e1a94c7b8203f5d1")
+        extra += _pb_field(106, "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066")
+        extra += _pb_field(107, "1.7808b26c4b1c200c")
         return await aes_encrypt(base_payload + extra, AES_KEY, AES_IV)
     except Exception as e:
         print(f"[BUILD ERROR] {e}")

@@ -1,7 +1,4 @@
-# ═══════════════════════════════════════════════════════════════
-# app.py — ENTRY POINT (Render/Heroku ready)
-# Dev: @ags_owner_atif | TG: https://t.me/ags_community
-# ═══════════════════════════════════════════════════════════════
+
 
 import os
 import threading
@@ -26,10 +23,10 @@ PORT = int(os.environ.get("PORT", 10000))
 
 # Render/Heroku-তে environment variable দিয়ে দিন।
 # Local test-এর জন্য ডিফল্ট fallback আছে (কিন্তু production-এ env var ব্যবহার করুন)।
-UID        = os.environ.get("GUEST_UID", "8461592556")
+UID        = os.environ.get("GUEST_UID", "6505423627")
 PW         = os.environ.get(
     "GUEST_PW",
-    "9EB45C5DE0DF1262E6FB87228CBEAF558386B0CF48D33F79728D904DE91B007A",
+    "02715CB6D9DFC8FF1C6A19096B2AEAAE9179FF4F556CC199D69D277BAA75893E",
 )
 REGION_PREF = os.environ.get("REGION", "BD")
 
@@ -41,7 +38,7 @@ def _get_banner():
         # Decode kore original text ber kora hocche
         return zlib.decompress(base64.b64decode(_ENCRYPTED_BANNER)).decode('utf-8')
     except:
-        return "AGS TCP" # Fallback jodi decode fail kore
+        return "BUDDY" # Fallback jodi decode fail kore
 
 # ───────────────────────────────────────────────────────────────
 # Bot Core
@@ -102,7 +99,7 @@ async def MaiiiinE():
         banner_text = _get_banner() # Hidden text theke ber korche
         print(render(banner_text, colors=['red', 'yellow'], align='center'))
     except Exception:
-        print("====== AGS TCP ======")
+        print("====== BUDDY ======")
 
     print(f" - Region => {result['region']}")
     print(f" - Bot Online! UID: {result['bot_uid']} | Name: {acc_name}")
